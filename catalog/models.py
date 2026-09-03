@@ -49,6 +49,13 @@ class Book(models.Model):
     genre = models.ManyToManyField(
         Genre, help_text="Select a genre for this book")
 
+    # it looks like different translations end up with different ISBNs, and since we store ISBN in the Book, it's where I'm putting language
+    # i'm not creating a convenient way to see all the languages a book's available in, but since they'll have the same author, it shouldn't be too hard to find them
+    language = models.ForeignKey('Language', on_delete=models.SET_NULL, null=True, help_text="Select a language for this book")
+
+    # i'm adding a field for the translator since we're supporting language anyway
+    translator = models.ForeignKey('Author', on_delete=models.SET_NULL, null=True, blank=True, related_name='translated_books', help_text="Select a translator for this book (if applicable)")
+
     def __str__(self):
         """String for representing the Model object."""
         return self.title
@@ -109,3 +116,41 @@ class Author(models.Model):
         """String for representing the Model object."""
         return f'{self.last_name}, {self.first_name}'
 
+class Language(models.Model):
+    """Model representing a Language (e.g. English, French, Japanese, etc.)"""
+    name = models.CharField(
+        max_length=200,
+        unique=True,
+        help_text="Enter the book's natural language (e.g. English, Español, Français, 日本語 etc.)"
+    )
+
+    en_name = models.CharField(
+        max_length=200,
+        unique=True,
+        help_text="Enter the book's natural language in English (e.g. English, French, Japanese etc.)"
+    )
+
+    # ISO 639 language code (set 1)
+    #  see https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes
+    lang_code = models.CharField(
+        max_length=2,
+        unique=True,
+        help_text="Enter the book's language code (e.g. en, fr, ja etc.)"
+    )
+
+    def __str__(self):
+        """String for representing the Model object."""
+        return self.name
+
+    def get_absolute_url(self):
+        """Returns the url to access a particular language instance."""
+        return reverse('language-detail', args=[str(self.id)])
+
+    class Meta:
+        constraints = [
+            UniqueConstraint(
+                Lower('name'),
+                name='language_name_case_insensitive_unique',
+                violation_error_message = "Language already exists (case insensitive match)"
+            ),
+        ]
