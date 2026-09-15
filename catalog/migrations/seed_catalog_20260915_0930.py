@@ -10,38 +10,80 @@ def seed_books(apps, schema_editor):
     Book = apps.get_model("catalog", "Book")
     BookInstance = apps.get_model("catalog", "BookInstance")
 
-    english, created = Language.objects.get_or_create(name="English")
-    Language.objects.get_or_create(name="Español")
-    Language.objects.get_or_create(name="Français")
-    Language.objects.get_or_create(name="Malti")
-    Language.objects.get_or_create(name="Deutsch")
-    Language.objects.get_or_create(name="Italiano")
-    Language.objects.get_or_create(name="Português")
-    Language.objects.get_or_create(name="Nederlands")
-    Language.objects.get_or_create(name="中文")
-    Language.objects.get_or_create(name="日本語")
-    Language.objects.get_or_create(name="한국어")
-    Language.objects.get_or_create(name="العربية")
-    Language.objects.get_or_create(name="हिन्दी")
-    Language.objects.get_or_create(name="Polski")
+    english, created = Language.objects.get_or_create(
+        name__iexact="English", defaults={"name": "English"}
+    )
+    Language.objects.get_or_create(name__iexact="Español", defaults={"name": "Español"})
+    Language.objects.get_or_create(
+        name__iexact="Français", defaults={"name": "Français"}
+    )
+    Language.objects.get_or_create(name__iexact="Malti", defaults={"name": "Malti"})
+    Language.objects.get_or_create(name__iexact="Deutsch", defaults={"name": "Deutsch"})
+    Language.objects.get_or_create(
+        name__iexact="Italiano", defaults={"name": "Italiano"}
+    )
+    Language.objects.get_or_create(
+        name__iexact="Português", defaults={"name": "Português"}
+    )
+    Language.objects.get_or_create(
+        name__iexact="Nederlands", defaults={"name": "Nederlands"}
+    )
+    Language.objects.get_or_create(name__iexact="中文", defaults={"name": "中文"})
+    Language.objects.get_or_create(name__iexact="日本語", defaults={"name": "日本語"})
+    Language.objects.get_or_create(name__iexact="한국어", defaults={"name": "한국어"})
+    Language.objects.get_or_create(name__iexact="العربية", defaults={"name": "العربية"})
+    Language.objects.get_or_create(name__iexact="हिन्दी", defaults={"name": "हिन्दी"})
+    Language.objects.get_or_create(name__iexact="Polski", defaults={"name": "Polski"})
 
-    history, genre_history_created = Genre.objects.get_or_create(name="History")
-    computer_science, genre_computer_science_created = Genre.objects.get_or_create(name="Computer Science")
-    childrens_humor, genre_childrens_humor_created = Genre.objects.get_or_create(name="Children's Humor")
-    science_fiction, genre_science_fiction_created = Genre.objects.get_or_create(name="Science Fiction")
-    graphic_novels, genre_graphic_novels_created = Genre.objects.get_or_create(name="Graphic Novels")
-    politics, genre_politics_created = Genre.objects.get_or_create(name="Politics")
-    food, genre_food_created = Genre.objects.get_or_create(name="Food Science")
-    kids, genre_kids_created = Genre.objects.get_or_create(name="Children's Literature")
+    history, genre_history_created = Genre.objects.get_or_create(
+        name__iexact="History", defaults={"name": "History"}
+    )
+    computer_science, genre_computer_science_created = Genre.objects.get_or_create(
+        name="Computer Science"
+    )
+    childrens_humor, genre_childrens_humor_created = Genre.objects.get_or_create(
+        name="Children's Humor"
+    )
+    science_fiction, genre_science_fiction_created = Genre.objects.get_or_create(
+        name="Science Fiction"
+    )
+    graphic_novels, genre_graphic_novels_created = Genre.objects.get_or_create(
+        name="Graphic Novels"
+    )
+    politics, genre_politics_created = Genre.objects.get_or_create(
+        name__iexact="Politics", defaults={"name": "Politics"}
+    )
+    food, genre_food_created = Genre.objects.get_or_create(
+        name__iexact="Food Science", defaults={"name": "Food Science"}
+    )
+    kids, genre_kids_created = Genre.objects.get_or_create(
+        name__iexact="Children's Literature", defaults={"name": "Children's Literature"}
+    )
 
-    snyder, author_snyder_created = Author.objects.get_or_create(first_name="Timothy", last_name="Snyder")
-    downey, author_downey_created = Author.objects.get_or_create(first_name="Allen", last_name="Downey")
-    novak, author_novak_created = Author.objects.get_or_create(first_name="B. J.", last_name="Novak")
-    adams, author_adams_created = Author.objects.get_or_create(first_name="Douglas", last_name="Adams")
-    stevenson, author_stevenson_created = Author.objects.get_or_create(first_name="N. D.", last_name="Stevenson")
-    hooks, author_hooks_created = Author.objects.get_or_create(first_name="bell", last_name="hooks")
-    frye, author_frye_created = Author.objects.get_or_create(first_name="Marilyn", last_name="Frye")
-    kenji, author_kenji_created = Author.objects.get_or_create(first_name="J. Kenji", last_name="López-Alt")
+    snyder, author_snyder_created = Author.objects.get_or_create(
+        first_name="Timothy", last_name="Snyder"
+    )
+    downey, author_downey_created = Author.objects.get_or_create(
+        first_name="Allen", last_name="Downey"
+    )
+    novak, author_novak_created = Author.objects.get_or_create(
+        first_name="B. J.", last_name="Novak"
+    )
+    adams, author_adams_created = Author.objects.get_or_create(
+        first_name="Douglas", last_name="Adams"
+    )
+    stevenson, author_stevenson_created = Author.objects.get_or_create(
+        first_name="N. D.", last_name="Stevenson"
+    )
+    hooks, author_hooks_created = Author.objects.get_or_create(
+        first_name="bell", last_name="hooks"
+    )
+    frye, author_frye_created = Author.objects.get_or_create(
+        first_name="Marilyn", last_name="Frye"
+    )
+    kenji, author_kenji_created = Author.objects.get_or_create(
+        first_name="J. Kenji", last_name="López-Alt"
+    )
 
     b_history, b_history_created = Book.objects.get_or_create(
         title="On Tyranny",
@@ -142,6 +184,10 @@ def seed_books(apps, schema_editor):
 
 class Migration(migrations.Migration):
 
+    # FIXME: remove assert False and replace "000X_YOUR_MOST_RECENT_MIGRATION_NAME"
+    # with the name of your most recent migration file in the dependencies list below
+    # before running this migration
+    # assert False
     dependencies = [
         ("catalog", "0003_alter_language_en_name_alter_language_lang_code"),
     ]
