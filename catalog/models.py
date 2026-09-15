@@ -134,7 +134,9 @@ class Language(models.Model):
     en_name = models.CharField(
         max_length=200,
         unique=True,
-        help_text="Enter the book's natural language in English (e.g. English, French, Japanese etc.)"
+        help_text="Enter the book's natural language in English (e.g. English, French, Japanese etc.)",
+        blank=True,
+        null=True
     )
 
     # ISO 639 language code (set 1)
@@ -142,7 +144,9 @@ class Language(models.Model):
     lang_code = models.CharField(
         max_length=2,
         unique=True,
-        help_text="Enter the book's language code (e.g. en, fr, ja etc.)"
+        help_text="Enter the book's language code (e.g. en, fr, ja etc.)",
+        blank=True,
+        null=True
     )
 
     def __str__(self):
