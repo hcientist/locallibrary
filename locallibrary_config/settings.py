@@ -46,7 +46,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # Add our new application
     'catalog.apps.CatalogConfig', # This object was created for us in /catalog/apps.py
-    'chat',
+    'chat', # from django channels
+    'ninja', # from django ninja
 ]
 
 MIDDLEWARE = [
