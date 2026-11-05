@@ -9,15 +9,14 @@ admin.site.register(Genre, save_as=True)
 # admin.site.register(BookInstance)
 admin.site.register(Language, save_as=True)
 
-# Inline
-class BooksInline(admin.TabularInline):
-    model = Book
+# Inline for the Book <-> Author through model.
+# BookAuthor has exactly one FK to Book and one to Author, so Django picks the right
+# fk automatically: on the Author admin it shows that author's books, on the Book admin
+# it shows that book's authors.
+class BookAuthorInline(admin.TabularInline):
+    model = BookAuthor
     extra = 0
-
-    # because I added translator to book and had it reference authors, i got the following error which told me also to add the line below to resolve it.
-    # ERRORS:
-    # <class 'catalog.admin.BooksInline'>: (admin.E202) 'catalog.Book' has more than one ForeignKey to 'catalog.Author'. You must specify a 'fk_name' attribute.
-    # fk_name = 'author'
+    ordering = ('author_order',)
 
 # Define the admin class
 class AuthorAdmin(admin.ModelAdmin):
@@ -25,7 +24,7 @@ class AuthorAdmin(admin.ModelAdmin):
     save_as = True
     list_display = ('last_name', 'first_name', 'date_of_birth', 'date_of_death')
     fields = ['first_name', 'last_name', ('date_of_birth', 'date_of_death')]
-    inlines = [BooksInline]
+    inlines = [BookAuthorInline]
 
 # Register the admin class with the associated model
 admin.site.register(Author, AuthorAdmin)
@@ -38,8 +37,8 @@ class BooksInstanceInline(admin.TabularInline):
 # Register the Admin classes for Book using the decorator
 @admin.register(Book)
 class BookAdmin(admin.ModelAdmin):
-    list_display = ('title', 'display_genre')
-    inlines = [BooksInstanceInline]
+    list_display = ('title', 'display_authors', 'display_genre')
+    inlines = [BookAuthorInline, BooksInstanceInline]
 
 # Register the Admin classes for BookInstance using the decorator
 @admin.register(BookInstance)

@@ -83,6 +83,16 @@ class Book(models.Model):
 
     display_genre.short_description = 'Genre'
 
+    def ordered_authors(self):
+        """Return this book's authors as a list, sorted by BookAuthor.author_order."""
+        return [ba.author for ba in self.bookauthor_set.select_related('author').order_by('author_order')]
+
+    def display_authors(self):
+        """Create a string for the Authors. This is required to display authors in Admin."""
+        return '; '.join(str(author) for author in self.ordered_authors())
+
+    display_authors.short_description = 'Authors'
+
 
 import uuid # Required for unique book instances
 

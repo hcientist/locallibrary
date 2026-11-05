@@ -7,7 +7,7 @@
     {% for author in author_list %}
     <li>
         <a href="{{ author.get_absolute_url }}">{{ author }}</a>
-        ({{author.book_set.count}} books, e.g. {{ author.book_set.first.title }})
+        ({{author.books.count}} books, e.g. {{ author.books.first.title }})
     </li>
     {% endfor %}
 </ul>
