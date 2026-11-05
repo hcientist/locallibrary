@@ -1,9 +1,10 @@
 from django.contrib import admin
 
-from .models import Author, Genre, Book, BookInstance, Language
+from .models import Author, Genre, Book, BookAuthor, BookInstance, Language
 
 # admin.site.register(Book, save_as=True)
 # admin.site.register(Author, save_as=True)
+admin.site.register(BookAuthor, save_as=True)
 admin.site.register(Genre, save_as=True)
 # admin.site.register(BookInstance)
 admin.site.register(Language, save_as=True)
@@ -16,7 +17,7 @@ class BooksInline(admin.TabularInline):
     # because I added translator to book and had it reference authors, i got the following error which told me also to add the line below to resolve it.
     # ERRORS:
     # <class 'catalog.admin.BooksInline'>: (admin.E202) 'catalog.Book' has more than one ForeignKey to 'catalog.Author'. You must specify a 'fk_name' attribute.
-    fk_name = 'author'
+    # fk_name = 'author'
 
 # Define the admin class
 class AuthorAdmin(admin.ModelAdmin):
@@ -37,7 +38,7 @@ class BooksInstanceInline(admin.TabularInline):
 # Register the Admin classes for Book using the decorator
 @admin.register(Book)
 class BookAdmin(admin.ModelAdmin):
-    list_display = ('title', 'author', 'display_genre')
+    list_display = ('title', 'display_genre')
     inlines = [BooksInstanceInline]
 
 # Register the Admin classes for BookInstance using the decorator

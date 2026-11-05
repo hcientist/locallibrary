@@ -30,13 +30,25 @@ class Genre(models.Model):
             ),
         ]
 
+class BookAuthor(models.Model):
+    """Model representing a book-author relationship."""
+    book = models.ForeignKey('Book', on_delete=models.CASCADE)
+    author = models.ForeignKey('Author', on_delete=models.CASCADE)
+    author_order = models.PositiveIntegerField(help_text="Order of the author in the book's author list (1 for first author, 2 for second author, etc.)")
+
+    class Meta:
+        unique_together = ('book', 'author')
+
+    def __str__(self):
+        """String for representing the Model object."""
+        return f'{self.book.title} by {self.author.last_name}, {self.author.first_name}'
+
 class Book(models.Model):
     """Model representing a book (but not a specific copy of a book)."""
     title = models.CharField(max_length=200)
-    author = models.ForeignKey('Author', on_delete=models.RESTRICT, null=True)
     # Foreign Key used because book can only have one author, but authors can have multiple books.
     # Author as a string rather than object because it hasn't been declared yet in file.
-
+    authors = models.ManyToManyField('Author', through=BookAuthor, help_text="Select the author(s) of this book", related_name='books')
     summary = models.TextField(
         max_length=1000, help_text="Enter a brief description of the book")
     isbn = models.CharField('ISBN', max_length=13,
