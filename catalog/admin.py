@@ -43,13 +43,50 @@ class BookAdmin(admin.ModelAdmin):
 # Register the Admin classes for BookInstance using the decorator
 @admin.register(BookInstance)
 class BookInstanceAdmin(admin.ModelAdmin):
-    list_display = ('id', 'book', 'status', 'due_back')
+    list_display = ('id', 'book', 'status', 'due_back', 'borrower')
     list_filter = ('status', 'due_back')
     fieldsets = (
         (None, {
             'fields': ('book', 'imprint', 'id')
         }),
         ('Availability', {
-            'fields': ('status', 'due_back')
+            'fields': ('status', 'due_back', 'borrower')
         }),
     )
+
+
+# https://cs-347-f26.github.io/mdn-content/en-us/docs/learn_web_development/extensions/server-side/django/authentication/#editing_profiles_in_the_admin_site
+
+from django.contrib.auth import get_user_model
+from django.contrib.auth.admin import UserAdmin
+
+from django.forms.models import BaseInlineFormSet, construct_instance
+
+from .models import UserProfile
+
+
+class UserProfileInlineFormSet(BaseInlineFormSet):
+    def save_new(self, form, commit=True):
+        # When a user is added, the post_save signal has already created their
+        # profile by the time the admin saves this inline. Instead of inserting
+        # a second profile (which would violate the OneToOne unique constraint),
+        # copy the submitted values onto the profile the signal created.
+        profile = UserProfile.objects.get(user=self.instance)
+        construct_instance(form, profile)
+        if commit:
+            profile.save()
+        return profile
+
+
+class UserProfileInline(admin.StackedInline):
+    model = UserProfile
+    formset = UserProfileInlineFormSet
+    can_delete = False
+
+
+admin.site.unregister(get_user_model())
+
+
+@admin.register(get_user_model())
+class UserWithProfileAdmin(UserAdmin):
+    inlines = [UserProfileInline]

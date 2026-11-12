@@ -20,4 +20,6 @@ urlpatterns = [
     path('author/', views.AuthorListView.as_view()),
     path('authors/<int:pk>', views.AuthorDetailView.as_view(), name='author-detail'),
     path('author/<int:pk>', views.AuthorDetailView.as_view()),
+    path('mybooks/', views.LoanedBooksByUserListView.as_view(), name='my-borrowed'),
+    path('borrowed/', views.LoanedBooksListView.as_view(), name='borrowed'),
 ]

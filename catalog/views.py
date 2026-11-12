@@ -21,6 +21,11 @@ def index(request):
     books_of_the_night = Book.objects.filter(title__icontains="night")
     books_of_the_night_count = books_of_the_night.count()
 
+    # Number of visits to this view, as counted in the session variable.
+    num_visits = request.session.get('num_visits', 0)
+    num_visits += 1
+    request.session['num_visits'] = num_visits
+
     context = {
         "num_books": num_books,
         "num_instances": num_instances,
@@ -28,6 +33,7 @@ def index(request):
         "num_authors": num_authors,
         "fiction_count": fiction_count,
         "books_of_the_night_count": books_of_the_night_count,
+        "num_visits": num_visits,
     }
 
     # Render the HTML template index.html with the data in the context variable
@@ -65,3 +71,35 @@ class AuthorListView(generic.ListView):
 
 class AuthorDetailView(generic.DetailView):
     model = Author
+
+# f26prep06 mdnfork part08 
+# https://cs-347-f26.github.io/mdn-content/en-us/docs/learn_web_development/extensions/server-side/django/authentication/#on_loan_view
+
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+
+class LoanedBooksByUserListView(LoginRequiredMixin,generic.ListView):
+    """Generic class-based view listing books on loan to current user."""
+    model = BookInstance
+    template_name = 'catalog/bookinstance_list_borrowed_user.html'
+    paginate_by = 10
+
+    def get_queryset(self):
+        return (
+            BookInstance.objects.filter(borrower=self.request.user)
+            .filter(status__exact='o')
+            .order_by('due_back')
+        )
+
+class LoanedBooksListView(PermissionRequiredMixin,generic.ListView):
+    """Generic class-based view listing all books on loan. Only visible to users with can_mark_returned permission."""
+    model = BookInstance
+    template_name = 'catalog/bookinstance_list_borrowed_all.html'
+    paginate_by = 10
+    permission_required = 'catalog.can_mark_returned'
+
+
+    def get_queryset(self):
+        return (
+            BookInstance.objects.filter(status__exact='o')
+            .order_by('due_back')
+        )

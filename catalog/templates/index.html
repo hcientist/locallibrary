@@ -20,4 +20,9 @@
 </ul>
 <img src="https://hcientist.com/oh-hai-background_hu_cd6a5a1fd8824f92.jpg" alt="this guy">
 <img src="{% static '2010-kodiak-bear-1.jpg' %}" alt="brown bear">
+
+<p>
+You have visited this page {{ num_visits }} time{{ num_visits|pluralize }}.
+</p>
+
 {% endblock %}
