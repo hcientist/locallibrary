@@ -1,0 +1,43 @@
+/* src/index.css */
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color-scheme: light dark;
+}
+
+body {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #8884;
+}
+
+nav .spacer {
+  flex: 1;
+}
+
+form.stacked {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 24rem;
+}
+
+.error {
+  color: #c0392b;
+}
+
+.messages {
+  list-style: none;
+  padding: 0;
+}
+
+.messages .mine {
+  font-weight: bold;
+}
