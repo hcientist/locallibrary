@@ -261,6 +261,8 @@ class UserProfile(models.Model):
     max_loans = models.PositiveSmallIntegerField(
         default=5, help_text="How many books this member may borrow at once"
     )
+    display_name = models.CharField(max_length=50, blank=True)
+    bio = models.TextField(blank=True)
 
     def __str__(self):
         """String for representing the Model object."""

@@ -4,7 +4,7 @@ from channels.layers import get_channel_layer
 from ninja import Query, Router, Schema, Status
 from django.shortcuts import get_object_or_404
 from chat.models import Message, Room
-from chat.schemas import MessageOut, RoomFilter, RoomIn, RoomOut
+from chat.schemas import MessageIn, MessageOut, RoomFilter, RoomIn, RoomOut
 from ninja.errors import HttpError
 
 router = Router(tags=["rooms"])

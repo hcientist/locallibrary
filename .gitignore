@@ -226,3 +226,4 @@ __marimo__/
 
 # Python virtual environment
 .venv/
+locallibrary_config/canvas-signin-extradata.json

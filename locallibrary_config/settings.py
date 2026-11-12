@@ -51,6 +51,10 @@ INSTALLED_APPS = [
     'ninja', # from django ninja
     'allauth', # from django allauth
     'allauth.account', # from django allauth
+    # allauth activity with social accounts
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+    'allauth.socialaccount.providers.openid_connect',
 ]
 
 MIDDLEWARE = [
@@ -173,3 +177,42 @@ ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
 
 # Redirect to home URL after login (Default redirects to /accounts/profile/)
 LOGIN_REDIRECT_URL = '/'
+
+SOCIALACCOUNT_PROVIDERS = {}
+
+GOOGLE_CLIENT_ID = env.str('GOOGLE_CLIENT_ID', default='')
+if GOOGLE_CLIENT_ID:
+    SOCIALACCOUNT_PROVIDERS['google'] = {
+        'APPS': [
+            {
+                'client_id': GOOGLE_CLIENT_ID,
+                'secret': env.str('GOOGLE_CLIENT_SECRET'),
+            },
+        ],
+        'SCOPE': ['profile', 'email'],
+        'OAUTH_PKCE_ENABLED': True,
+    }
+CANVAS_PROXY = env.str('CANVAS_PROXY', default='https://canvas.mhciael.com')
+
+if env.bool('CANVAS_ENABLED', default=False):
+    SOCIALACCOUNT_PROVIDERS['openid_connect'] = {
+        'APPS': [
+            {
+                'provider_id': 'canvas',
+                'name': 'JMU Canvas',
+                'client_id': env.str('CANVAS_CLIENT_ID'),
+                'secret': env.str('CANVAS_CLIENT_SECRET'),
+                'settings': {
+                    'server_url': f'{CANVAS_PROXY}/.well-known/oauth-authorization-server',
+                    'fetch_userinfo': True,
+                    'uid_field': 'id',
+                    'oauth_pkce_enabled': True,
+                    'openid_configuration_overrides': {
+                        'userinfo_endpoint': f'{CANVAS_PROXY}/api/v1/users/self/profile',
+                    },
+                },
+            },
+        ],
+    }
+SOCIALACCOUNT_ADAPTER = 'locallibrary_config.adapters.SocialAccountAdapter'
+ACCOUNT_SIGNUP_FORM_CLASS = 'catalog.forms.SignupForm'
