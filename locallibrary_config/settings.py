@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount',
     'allauth.socialaccount.providers.google',
     'allauth.socialaccount.providers.openid_connect',
+    'allauth.headless',
 ]
 
 MIDDLEWARE = [
@@ -216,3 +217,4 @@ if env.bool('CANVAS_ENABLED', default=False):
     }
 SOCIALACCOUNT_ADAPTER = 'locallibrary_config.adapters.SocialAccountAdapter'
 ACCOUNT_SIGNUP_FORM_CLASS = 'catalog.forms.SignupForm'
+HEADLESS_CLIENTS = ['browser']

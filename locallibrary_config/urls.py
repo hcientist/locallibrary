@@ -51,4 +51,5 @@ from .api import api
 urlpatterns += [
     path('api/', api.urls),
     path('accounts/', include('allauth.urls')),  # Add this line to include allauth URLs
+    path('_allauth/', include('allauth.headless.urls')),
 ]
