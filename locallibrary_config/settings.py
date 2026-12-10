@@ -27,80 +27,90 @@ env.read_env(str(BASE_DIR / ".env"))
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-93m!)li05_)pr9bx$k2m_-$zfa#1qd+#1up#_2+wt5t==i)vv3'
+SECRET_KEY = "django-insecure-93m!)li05_)pr9bx$k2m_-$zfa#1qd+#1up#_2+wt5t==i)vv3"
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=[])
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 
 # Application definition
 
 INSTALLED_APPS = [
-    'daphne', # came from django channels, enables asgi version of runserver command
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
+    "daphne",  # came from django channels, enables asgi version of runserver command
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
     # Add our new application
-    'catalog.apps.CatalogConfig', # This object was created for us in /catalog/apps.py
-    'chat', # from django channels
-    'ninja', # from django ninja
-    'allauth', # from django allauth
-    'allauth.account', # from django allauth
+    "catalog.apps.CatalogConfig",  # This object was created for us in /catalog/apps.py
+    "chat",  # from django channels
+    "ninja",  # from django ninja
+    "allauth",  # from django allauth
+    "allauth.account",  # from django allauth
     # allauth activity with social accounts
-    'allauth.socialaccount',
-    'allauth.socialaccount.providers.google',
-    'allauth.socialaccount.providers.openid_connect',
-    'allauth.headless',
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
+    "allauth.socialaccount.providers.openid_connect",
+    "allauth.headless",
 ]
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'allauth.account.middleware.AccountMiddleware', # from django allauth
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "allauth.account.middleware.AccountMiddleware",  # from django allauth
 ]
 
-ROOT_URLCONF = 'locallibrary_config.urls'
+ROOT_URLCONF = "locallibrary_config.urls"
 
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'templates')],  # Add this line to include the templates directory
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [
+            os.path.join(BASE_DIR, "templates")
+        ],  # Add this line to include the templates directory
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'locallibrary_config.wsgi.application'
+WSGI_APPLICATION = "locallibrary_config.wsgi.application"
 
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-        'TEST': {
-            'NAME': BASE_DIR / 'test_db.sqlite3',
-        },
-    }
-}
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#         'TEST': {
+#             'NAME': BASE_DIR / 'test_db.sqlite3',
+#         },
+#     }
+# }
+
+DATABASES = {"default": env.db(default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")}
+
+if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":
+    DATABASES["default"]["TEST"] = {"NAME": BASE_DIR / "test_db.sqlite3"}
 
 
 # Password validation
@@ -108,16 +118,16 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
 
@@ -125,9 +135,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = "en-us"
 
-TIME_ZONE = 'America/New_York'
+TIME_ZONE = "America/New_York"
 
 USE_I18N = True
 
@@ -137,20 +147,20 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
-
+STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+    "default": {
+        "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
 
 # django channels addition:
-ASGI_APPLICATION = 'locallibrary_config.asgi.application'
+ASGI_APPLICATION = "locallibrary_config.asgi.application"
 # locallibrary_config/settings.py
 CHANNEL_LAYERS = {
     "default": {
@@ -170,51 +180,51 @@ CHANNEL_LAYERS = {
 AUTHENTICATION_BACKENDS = [
     # Logs users in by username or by email address. It extends Django's
     # ModelBackend, so the admin site and permissions work as before.
-    'allauth.account.auth_backends.AuthenticationBackend',
+    "allauth.account.auth_backends.AuthenticationBackend",
 ]
-ACCOUNT_LOGIN_METHODS = {'username', 'email'}
-ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
-ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+ACCOUNT_LOGIN_METHODS = {"username", "email"}
+ACCOUNT_SIGNUP_FIELDS = ["email*", "username*", "password1*", "password2*"]
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 
 # Redirect to home URL after login (Default redirects to /accounts/profile/)
-LOGIN_REDIRECT_URL = '/'
+LOGIN_REDIRECT_URL = "/"
 
 SOCIALACCOUNT_PROVIDERS = {}
 
-GOOGLE_CLIENT_ID = env.str('GOOGLE_CLIENT_ID', default='')
+GOOGLE_CLIENT_ID = env.str("GOOGLE_CLIENT_ID", default="")
 if GOOGLE_CLIENT_ID:
-    SOCIALACCOUNT_PROVIDERS['google'] = {
-        'APPS': [
+    SOCIALACCOUNT_PROVIDERS["google"] = {
+        "APPS": [
             {
-                'client_id': GOOGLE_CLIENT_ID,
-                'secret': env.str('GOOGLE_CLIENT_SECRET'),
+                "client_id": GOOGLE_CLIENT_ID,
+                "secret": env.str("GOOGLE_CLIENT_SECRET"),
             },
         ],
-        'SCOPE': ['profile', 'email'],
-        'OAUTH_PKCE_ENABLED': True,
+        "SCOPE": ["profile", "email"],
+        "OAUTH_PKCE_ENABLED": True,
     }
-CANVAS_PROXY = env.str('CANVAS_PROXY', default='https://canvas.mhciael.com')
+CANVAS_PROXY = env.str("CANVAS_PROXY", default="https://canvas.mhciael.com")
 
-if env.bool('CANVAS_ENABLED', default=False):
-    SOCIALACCOUNT_PROVIDERS['openid_connect'] = {
-        'APPS': [
+if env.bool("CANVAS_ENABLED", default=False):
+    SOCIALACCOUNT_PROVIDERS["openid_connect"] = {
+        "APPS": [
             {
-                'provider_id': 'canvas',
-                'name': 'JMU Canvas',
-                'client_id': env.str('CANVAS_CLIENT_ID'),
-                'secret': env.str('CANVAS_CLIENT_SECRET'),
-                'settings': {
-                    'server_url': f'{CANVAS_PROXY}/.well-known/oauth-authorization-server',
-                    'fetch_userinfo': True,
-                    'uid_field': 'id',
-                    'oauth_pkce_enabled': True,
-                    'openid_configuration_overrides': {
-                        'userinfo_endpoint': f'{CANVAS_PROXY}/api/v1/users/self/profile',
+                "provider_id": "canvas",
+                "name": "JMU Canvas",
+                "client_id": env.str("CANVAS_CLIENT_ID"),
+                "secret": env.str("CANVAS_CLIENT_SECRET"),
+                "settings": {
+                    "server_url": f"{CANVAS_PROXY}/.well-known/oauth-authorization-server",
+                    "fetch_userinfo": True,
+                    "uid_field": "id",
+                    "oauth_pkce_enabled": True,
+                    "openid_configuration_overrides": {
+                        "userinfo_endpoint": f"{CANVAS_PROXY}/api/v1/users/self/profile",
                     },
                 },
             },
         ],
     }
-SOCIALACCOUNT_ADAPTER = 'locallibrary_config.adapters.SocialAccountAdapter'
-ACCOUNT_SIGNUP_FORM_CLASS = 'catalog.forms.SignupForm'
-HEADLESS_CLIENTS = ['browser']
+SOCIALACCOUNT_ADAPTER = "locallibrary_config.adapters.SocialAccountAdapter"
+ACCOUNT_SIGNUP_FORM_CLASS = "catalog.forms.SignupForm"
+HEADLESS_CLIENTS = ["browser"]
