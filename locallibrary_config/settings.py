@@ -27,10 +27,10 @@ env.read_env(str(BASE_DIR / ".env"))
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-93m!)li05_)pr9bx$k2m_-$zfa#1qd+#1up#_2+wt5t==i)vv3"
+SECRET_KEY = env.str("SECRET_KEY", default="django-insecure-93m!)li05_)pr9bx$k2m_-$zfa#1qd+#1up#_2+wt5t==i)vv3")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = env.bool("DEBUG", default=True)
 
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1"])
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
@@ -169,7 +169,7 @@ CHANNEL_LAYERS = {
             "hosts": [
                 {
                     "address": env("REDIS_URL"),
-                    "socket_timeout": env.int("REDIS_SOCKET_TIMEOUT"),
+                    "socket_timeout": env.int("REDIS_SOCKET_TIMEOUT", default=10),
                 }
             ],
         },
