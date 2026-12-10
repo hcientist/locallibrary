@@ -34,7 +34,7 @@ class Conflict(Schema):
     existing_id: int
 
 
-@router.post("/rooms", response={201: RoomOut, 409: Conflict})
+@router.post("/", response={201: RoomOut, 409: Conflict})
 def create_room(request, payload: RoomIn):
     existing = Room.objects.filter(name=payload.name).first()
     if existing:
@@ -49,7 +49,7 @@ def create_room(request, payload: RoomIn):
 
 
 # TODO better error if try to rename to an existing room name
-@router.put("/rooms/{room_id}", response=RoomOut)
+@router.put("/{room_id}", response=RoomOut)
 def update_room(request, room_id: int, payload: RoomIn):
     room = get_object_or_404(Room, id=room_id)
     for attr, value in payload.dict().items():
@@ -58,7 +58,7 @@ def update_room(request, room_id: int, payload: RoomIn):
     return room
 
 
-@router.delete("/rooms/{room_id}", response={204: None})
+@router.delete("/{room_id}", response={204: None})
 def delete_room(request, room_id: int):
     get_object_or_404(Room, id=room_id).delete()
 
