@@ -1,10 +1,12 @@
 // src/pages/Rooms.jsx
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router' //useNav from p3
 
 import { api } from '../api'
+import { useAuth } from '../auth' //p3
 
 export default function Rooms() {
+    const { user } = useAuth() //p3
     const [search, setSearch] = useState('')
     const [rooms, setRooms] = useState(null)
 
@@ -45,6 +47,52 @@ export default function Rooms() {
                     ))}
                 </ul>
             )}
+            {/* p3 */}
+            {user && <NewRoom />}
         </>
+    )
+}
+
+
+// p3
+function NewRoom() {
+    const navigate = useNavigate()
+    const [name, setName] = useState('')
+    const [topic, setTopic] = useState('')
+    const [error, setError] = useState(null)
+
+    async function handleSubmit(event) {
+        event.preventDefault()
+        const { status, data } = await api('/api/rooms/', { method: 'POST', body: { name, topic } })
+        if (status === 201) {
+            navigate(`/rooms/${data.id}`)
+        } else if (status === 409) {
+            setError(
+                <>
+                    {data.message}: <Link to={`/rooms/${data.existing_id}`}>go there</Link>
+                </>,
+            )
+        } else if (typeof data?.detail === 'string') {
+            setError(data.detail)
+        } else {
+            setError(`Couldn't create the room (error ${status}).`)
+        }
+    }
+
+    return (
+        <form className="stacked" onSubmit={handleSubmit}>
+            <h2>New room</h2>
+            <input
+                placeholder="name"
+                required
+                maxLength={50}
+                pattern="\w+"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+            />
+            <input placeholder="topic" value={topic} onChange={(event) => setTopic(event.target.value)} />
+            <button>Create</button>
+            {error && <p className="error">{error}</p>}
+        </form>
     )
 }

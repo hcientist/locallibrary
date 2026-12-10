@@ -7,6 +7,7 @@ import Login from './pages/Login'
 import Profile from './pages/Profile'
 import ProviderSignup from './pages/ProviderSignup'
 import Rooms from './pages/Rooms'
+import Room from './pages/Room'
 import Signup from './pages/Signup'
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Rooms />} />
+            <Route path="rooms/:roomId" element={<Room />} />
             <Route path="login" element={<Login />} />
             <Route path="signup" element={<Signup />} />
             <Route path="signup/provider" element={<ProviderSignup />} />
